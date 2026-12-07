@@ -37,12 +37,17 @@ class MinimizationStrategy(Protocol):
     def check(self, seed: Iterable[int]) -> clingo.SolveResult:
         """
         Solve under `seed` as assumptions, updating the check counter and the last core.
+        The last core might also include literals for externals, so the recorded core
+        is not always a subset of seed.
         """
         self.checks += 1
-        ans = self.ctl.solve(on_core=self.on_core, assumptions=list(seed))
-        assert not ans.unknown
-
-        return ans
+        with  self.ctl.solve(assumptions=list(seed), yield_=True) as sh:
+            # Using the solve handle avoids iterating models when we get SAT
+            # if the control is setup to enumerate models
+            result = sh.get()
+            if result.unsatisfiable:
+                self.on_core(sh.core())
+            return result
 
     def shrink_known(self, core: Iterable[int]) -> tuple[set[int], bool]:
         """
