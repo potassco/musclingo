@@ -37,6 +37,7 @@ class MinimizationStrategy(Protocol):
     def check(self, seed: Iterable[int]) -> clingo.SolveResult:
         """
         Solve under `seed` as assumptions, updating the check counter and the last core.
+
         The last core might also include literals for externals, so the recorded core
         is not always a subset of seed.
         """
