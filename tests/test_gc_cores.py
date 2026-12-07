@@ -8,7 +8,6 @@ from multiprocessing.connection import Connection
 from pathlib import Path
 
 import clingo
-import pytest
 
 from musclingo.algorithms import MARCO
 from musclingo.algorithms.checkers import check_maximal_satisfiable, check_minimal_unsatisfiable
@@ -91,10 +90,11 @@ def test_cores_enumerate_all() -> None:
     process.start()
     send_result.close()
     process.join(timeout)
-    if process.is_alive():
+    timed_out = process.is_alive()
+    if timed_out:
         process.kill()
         process.join()
-        pytest.fail(f"shrink_known did not finish within {timeout} seconds")
+    assert not timed_out, f"shrink_known did not finish within {timeout} seconds"
 
     assert process.exitcode == 0
     assert receive_result.poll(), "shrink_known exited without returning a result"
