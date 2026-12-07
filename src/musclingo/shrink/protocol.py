@@ -41,7 +41,7 @@ class MinimizationStrategy(Protocol):
         is not always a subset of seed.
         """
         self.checks += 1
-        with  self.ctl.solve(assumptions=list(seed), yield_=True) as sh:
+        with self.ctl.solve(assumptions=list(seed), yield_=True) as sh:
             # Using the solve handle avoids iterating models when we get SAT
             # if the control is setup to enumerate models
             result = sh.get()

@@ -109,7 +109,6 @@ def test_cores_enumerate_all() -> None:
     assert not expected
 
 
-
 def test_cores_external() -> None:
     """
     Check that every set MARCO reports on the graph colouring instance is a genuine MUS or MSS.
@@ -137,6 +136,4 @@ def test_cores_external() -> None:
     for literal in [str(lookup[l]) for l in mus]:
         assert literal in expected
         expected.remove(literal)
-    assert not expected #Interrupted likely because of wrong loop in externals
-
-
+    assert not expected  # Interrupted likely because of wrong loop in externals

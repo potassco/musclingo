@@ -49,9 +49,11 @@ class LinearElimination(MinimizationStrategy):
                 working = working[1:]
             elif ans.unsatisfiable:
                 assert self.core is not None, "on_core() must populate self.core when unsatisfiable"
-                if len(self.core.difference(critical))>len(working[1:]):
-                    sys.stderr.write("\nThe core core contains additional literals which are likely externals." \
-                    "Notice that this shrinking method will not return external literals.\n")
+                if len(self.core.difference(critical)) > len(working[1:]):
+                    sys.stderr.write(
+                        "\nThe core core contains additional literals which are likely externals."
+                        "Notice that this shrinking method will not return external literals.\n"
+                    )
                     working = list(set(working[1:]).difference(critical))
                 else:
                     working = list(self.core.difference(critical))
